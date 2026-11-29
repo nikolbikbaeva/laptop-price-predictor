@@ -4,6 +4,40 @@ A laptop data-science project: explore 1,560 scraped laptop listings, compare co
 
 **Team 3 (EADA G1):** Alejandro Angel Montilla · Christian Freiherr von Jenisch · Nikol Bikbaeva · Royana Araujo Cardoso · Smith Bhor
 
+## What the project does
+
+The project has two parts:
+
+1. **Data science (Python).** We clean a public dataset of 1,560 laptop listings, explore it, compare 7 price-prediction models and save the best one (gradient boosting, test R² 0.97). Given a laptop's specs, the saved model predicts its price.
+2. **FairSpec (web app).** A website that turns the fair-price idea into a tool for buyers and sellers: it labels laptops as a great deal, fair or overpriced, values a used laptop, compares laptops, explains specs in plain words and includes a demo marketplace. It works in 5 languages and 3 currencies. **Live:** https://fairspec-fairspec.vercel.app · source in [`portal/`](portal/)
+
+**Slide deck:** [`presentation/FairSpec_Team3_slides.pdf`](presentation/FairSpec_Team3_slides.pdf)
+
+## Quick start
+
+```bash
+git clone https://github.com/nikolbikbaeva/laptop-price-predictor.git
+cd laptop-price-predictor
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m pip install -r requirements-models.txt   # also installs the EDA requirements
+
+python scripts/eda.py              # → reports/laptops_eda.html
+python scripts/train_models.py     # → reports/laptops_models.html and models/laptops/
+python scripts/predict_prices.py --input models/laptops/example_laptops.csv --output reports/example_predictions.csv
+```
+
+Use the pinned versions in the requirements files. `best_model.joblib` was saved with scikit-learn 1.6.1 and may not load with other versions; in that case, run `train_models.py` again to rebuild it.
+
+To run the website locally, no install is needed:
+
+```bash
+cd portal
+python -m http.server 8765         # then open http://localhost:8765
+```
+
+You can also just open any HTML report in `reports/` or `courses/` directly in a browser. They work offline.
+
 ## Compare price-prediction models
 
 Open [`reports/laptops_models.html`](reports/laptops_models.html) for the completed, offline model benchmark. It compares a median-price baseline, linear regression, ridge regression, k-nearest neighbours, a decision tree, a random forest and gradient boosting. Interactive charts, a sortable metrics table, an error analysis, model settings, metric definitions and links to the result CSVs are embedded in the HTML.
@@ -105,10 +139,21 @@ Nothing is imputed. The source does not label the currency of `Price`; it is tre
 - `reports/`: generated HTML reports and example predictions.
 - `portal/`: source of the FairSpec web app that turns the price estimate into a buyer and seller tool; see [`portal/README.md`](portal/README.md).
 - `requirements-eda.txt`, `requirements-models.txt`: pinned Python dependencies.
+- `presentation/`: the final slide deck (PDF).
 
 ## Limitations
 
+**Data and model**
+
 - Scores apply to this scraped dataset at one point in time, not to the current market or to used laptops.
-- The currency is not labelled.
+- The currency is not labelled; it is treated as USD.
+- The same laptop model appears many times, so the random-split R² of 0.97 is optimistic. On laptop models it has never seen, the model reaches R² 0.94.
 - Rare, expensive configurations have the largest errors because few similar laptops exist in the data.
-- No hyper-parameter search was done; settings are fixed & simple.
+- No hyper-parameter search was done; settings are fixed and simple.
+
+**Website (FairSpec)**
+
+- The website does **not** use the Python gradient-boosting model yet. It prices laptops with a JavaScript model (`portal/model.js`) based on a catalog of 90 laptops whose prices were checked by hand on official stores, plus similar laptops and a small regression. Connecting the Python model to the website is a next step.
+- Used-laptop prices are estimates: a fair new price minus an age and condition discount.
+- The marketplace is a demo. Payments are simulated with a test card; no money is charged and no card numbers are stored.
+- Prices from official stores were checked by hand and will go out of date.
