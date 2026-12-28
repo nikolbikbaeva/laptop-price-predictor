@@ -2,7 +2,7 @@
 
 A laptop data-science project: explore 1,560 scraped laptop listings, compare compact price-prediction models, and estimate a fair price for a laptop from its specifications.
 
-**Team 3 (EADA G1):** Alejandro Angel Montilla · Christian Freiherr von Jenisch · Nikol Bikbaeva · Royana Araujo Cardoso · Smith Bhor
+**Team 3 (EADA G1):** Alejandro Angel Montilla · Christian Freiherr von Jenisch · Nikol Bikbaeva · Royana Araujo Cardoso · Smit Bhor
 
 ## What the project does
 
